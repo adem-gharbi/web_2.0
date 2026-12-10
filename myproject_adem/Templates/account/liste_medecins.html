@@ -1,0 +1,19 @@
+<h1>Liste des médecins</h1>
+<ul>
+  {% for medecin in medecins %}
+  <li>
+    <a href="{% url 'detailmedecin' medecin.id %}">
+      {{ medecin.first_name }} {{ medecin.last_name }} ({{ medecin.username }})
+    </a>
+    <ul>
+      {% for specialite in medecin.specialties.all %}
+      <li>{{ specialite.name }}</li>
+      {% empty %}
+      <li>Aucune spécialité</li>
+      {% endfor %}
+    </ul>
+  </li>
+  {% empty %}
+  <li>Aucun médecin trouvé.</li>
+  {% endfor %}
+</ul>

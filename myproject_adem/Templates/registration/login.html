@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion | Cabinet{% endblock %}
+
+{% block content %}
+<section class="login-layout">
+  <div class="login-card">
+    <p class="eyebrow">Espace sécurisé</p>
+    <h1>Connexion</h1>
+    <p class="muted">Connectez-vous pour accéder à la gestion du cabinet.</p>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+      {{ form.as_p }}
+      <button class="button button-primary button-full" type="submit">Se connecter</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

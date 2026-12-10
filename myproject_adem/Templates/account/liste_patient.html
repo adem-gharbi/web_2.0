@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Patients | Cabinet{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <div class="section-heading">
+    <div>
+      <h2>Liste des patients</h2>
+      <p class="muted">Consultez les informations et les rendez-vous de chaque patient.</p>
+    </div>
+    <div class="section-actions">
+      <span class="count-badge">{{ patients|length }} patient(s)</span>
+      <a class="button button-primary" href="{% url 'patient_create' %}">Ajouter un patient</a>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nom d'utilisateur</th>
+          <th>Nom complet</th>
+          <th>Numéro CIN</th>
+          <th>Téléphone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for patient in patients %}
+        <tr>
+          <td>{{ patient.id }}</td>
+          <td class="strong">{{ patient.username }}</td>
+          <td>{{ patient.first_name }} {{ patient.last_name }}</td>
+          <td>{{ patient.national_id }}</td>
+          <td>{{ patient.phone }}</td>
+          <td>
+            <div class="row-actions">
+              <a class="button button-small" href="{% url 'mes_rdv' patient.id %}">Rendez-vous</a>
+              <a class="button button-small" href="{% url 'patient_update' patient.id %}">Modifier</a>
+              <a class="button button-small button-danger" href="{% url 'patient_delete' patient.id %}">Supprimer</a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td class="empty-state" colspan="6">Aucun patient trouvé.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

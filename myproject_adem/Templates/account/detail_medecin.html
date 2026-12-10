@@ -1,0 +1,24 @@
+<h1>{{ medecin.first_name }} {{ medecin.last_name }}</h1>
+<p>Numéro d'inscription : {{ medecin.license_number }}</p>
+<p>Téléphone : {{ medecin.phone }}</p>
+
+<h2>Spécialités</h2>
+<ul>
+  {% for specialite in medecin.specialties.all %}
+  <li>{{ specialite.name }}</li>
+  {% empty %}
+  <li>Aucune spécialité</li>
+  {% endfor %}
+</ul>
+
+<h2>Rendez-vous et patients</h2>
+<ul>
+  {% for rdv in rendezvous %}
+  <li>
+    {{ rdv.appointment_date|date:"d/m/Y H:i" }} -
+    {{ rdv.patient.first_name }} {{ rdv.patient.last_name }}
+  </li>
+  {% empty %}
+  <li>Aucun rendez-vous</li>
+  {% endfor %}
+</ul>

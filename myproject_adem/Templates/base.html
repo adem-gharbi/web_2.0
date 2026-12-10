@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cabinet médical{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% if user.is_authenticated %}{% url 'home' %}{% else %}{% url 'login' %}{% endif %}">
+      <span class="brand-mark">+</span>
+      <span>Cabinet<span class="brand-light"> médical</span></span>
+    </a>
+    {% if user.is_authenticated %}
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="{% url 'home' %}">Accueil</a>
+      <a href="{% url 'listpatients' %}">Patients</a>
+      <a href="{% url 'liste_rdv' %}">Rendez-vous</a>
+      <a href="{% url 'listmedecins' %}">Médecins</a>
+      <a href="{% url 'listeSpecialities' %}">Spécialités</a>
+    </nav>
+    <div class="account-menu">
+      <span class="user-name">{{ user.username }}</span>
+      <form action="{% url 'logout' %}" method="post">
+        {% csrf_token %}
+        <button class="button button-quiet" type="submit">Déconnexion</button>
+      </form>
+    </div>
+    {% else %}
+    <a class="button button-primary" href="{% url 'login' %}">Connexion</a>
+    {% endif %}
+  </header>
+
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">Gestion du cabinet médical</footer>
+</body>
+</html>

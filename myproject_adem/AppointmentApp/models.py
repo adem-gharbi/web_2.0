@@ -2,6 +2,7 @@ from django.db import models
 from django.utils import timezone
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
+from django.urls import reverse
 from AccountApp.models import Doctor, Patient
 
 
@@ -65,3 +66,6 @@ class Appointment(models.Model):
 
     def __str__(self):
         return f'{self.patient} - {self.doctor} - {self.appointment_date}'
+
+    def get_absolute_url(self):
+        return reverse('mes_rdv', kwargs={'patient_id': self.patient_id})

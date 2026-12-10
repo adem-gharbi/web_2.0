@@ -47,8 +47,6 @@ class Doctor(User):
     specialties = models.ManyToManyField(
         Specialty, related_name='doctors', blank=True
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = 'Médecin'
@@ -66,8 +64,6 @@ class Patient(User):
     )
     phone = models.CharField(max_length=8, validators=[phone_validator])
     birth_date = models.DateField(validators=[validate_birth_date])
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = 'Patient'

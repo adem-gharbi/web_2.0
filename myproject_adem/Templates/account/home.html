@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil | Cabinet{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div>
+    <p class="eyebrow">Espace de gestion</p>
+    <h1>Tableau de bord</h1>
+    <p class="muted">Bienvenue, {{ user.username }}. Voici un aperçu de votre cabinet.</p>
+  </div>
+</section>
+
+<section class="stats-grid" aria-label="Résumé">
+  <a class="stat-card" href="{% url 'listpatients' %}">
+    <span class="stat-label">Patients</span>
+    <strong class="stat-value">{{ patient_count }}</strong>
+    <span class="stat-link">Consulter la liste <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="stat-card" href="{% url 'liste_rdv' %}">
+    <span class="stat-label">Rendez-vous</span>
+    <strong class="stat-value">{{ appointment_count }}</strong>
+    <span class="stat-link">Consulter la liste <span aria-hidden="true">→</span></span>
+  </a>
+</section>
+
+<section class="panel dashboard-panel">
+  <div>
+    <h2>Accès rapide</h2>
+    <p class="muted">Retrouvez les principales sections de l’application depuis le menu.</p>
+  </div>
+  <div class="quick-links">
+    <a class="button button-primary" href="{% url 'listpatients' %}">Gérer les patients</a>
+    <a class="button" href="{% url 'liste_rdv' %}">Voir les rendez-vous</a>
+  </div>
+</section>
+{% endblock %}
